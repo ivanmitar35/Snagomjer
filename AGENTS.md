@@ -31,7 +31,7 @@ Prije završetka zadatka moraju proći lint, tipovi i testovi.
 
 ## Pravila koda
 
-- Upiti u bazu samo u `src/db/repositories/`. Repozitoriji primaju `db` kao parametar (način testiranja repozitorija je otvoreno pitanje, odj. 13 tehničkog plana).
+- Upiti u bazu samo u `src/db/repositories/`. Repozitoriji primaju `db` kao parametar (način testiranja repozitorija je otvoreno pitanje, odj. 10 tehničkog plana).
 - Izračuni (volumen, 1RM, rekordi) su čiste funkcije u `src/lib/calculations.ts`, s unit testovima. Zagrijavajuće serije ne ulaze u izračune.
 - Ekrani su u `app/` u korijenu repozitorija (Expo Router; ne u `src/app/` kao u Expo predlošku) i ne sadrže upite ni izračune. Podatke čitaju preko hookova iz `src/hooks/`.
 - Težina se sprema u kg, vrijeme kao Unix ms. Pretvorba u lb samo pri prikazu i unosu (`src/lib/units.ts`).
@@ -42,7 +42,7 @@ Prije završetka zadatka moraju proći lint, tipovi i testovi.
 ## Odluke i otvorena pitanja
 
 - Odjeljci tehničkog plana označeni s **Prijedlog** još nisu konačni. Drži ih se, a ako zadatak traži odstupanje, navedi to u PR-u.
-- Ako zadatak ovisi o otvorenom pitanju iz odjeljka 13 tehničkog plana, pitaj umjesto da pretpostaviš.
+- Ako zadatak ovisi o otvorenom pitanju iz odjeljka 10 tehničkog plana, pitaj umjesto da pretpostaviš.
 
 ## Git
 
@@ -53,5 +53,7 @@ Prije završetka zadatka moraju proći lint, tipovi i testovi.
 - Bez atribucije AI alata u commitima i PR-ovima (`Co-Authored-By`, "Generated with …").
 
 ## Održavanje dokumentacije
+
+Svaki podatak piše na jednom mjestu: README (alati, pokretanje, način rada), tehnički plan (što se gradi i kako), projektna dokumentacija u `docs/` (ono što traži FER).
 
 Kad promjena uvede ili promijeni naredbu, mapu, paket, pravilo koda, arhitekturu, ograničenje ili rok, u istom PR-u ažuriraj ovu datoteku i, ako treba, README i tehnički plan. Zastarjele napomene makni. Ovdje piši samo ono što se ne vidi iz koda.

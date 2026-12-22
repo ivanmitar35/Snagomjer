@@ -1,6 +1,6 @@
 import { index, integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-// Data model v1 (docs/tehnicki_plan.md, section 5).
+// Data model v1 ("Model podataka" in docs/tehnicki_plan.md).
 // Times are Unix milliseconds, weights are always kilograms.
 
 export const exercise = sqliteTable('exercise', {
