@@ -24,7 +24,7 @@ FER timski projekt, 5 članova, 2026./2027.
 | Expo Router | navigacija prema datotekama: svaka datoteka u `app/` je jedan ekran | [Expo Router](https://docs.expo.dev/router/introduction/) |
 | expo-sqlite | lokalna SQLite baza na uređaju; izravno se koristi samo za otvaranje baze | [expo-sqlite](https://docs.expo.dev/versions/latest/sdk/sqlite/) |
 | Drizzle ORM | shema i tipizirani upiti u TypeScriptu; `drizzle-kit` iz sheme generira migracije | [Drizzle + Expo SQLite](https://orm.drizzle.team/docs/connect-expo-sqlite) |
-| react-native-gifted-charts | linijski i stupčasti grafovi napretka, uz react-native-svg (još nije dodano) | [gifted-charts](https://gifted-charts.web.app/) |
+| react-native-gifted-charts | linijski i stupčasti grafovi napretka; treba i react-native-svg (oba paketa još nisu dodana) | [gifted-charts](https://gifted-charts.web.app/) |
 | Jest | unit testovi izračuna i repozitorija | [Jest](https://jestjs.io/docs/getting-started) |
 | React Native Testing Library | testovi komponenti iz perspektive korisnika | [RNTL](https://callstack.github.io/react-native-testing-library/) |
 | ESLint + Prettier | provjera i formatiranje koda | [Expo: ESLint](https://docs.expo.dev/guides/using-eslint/) |
