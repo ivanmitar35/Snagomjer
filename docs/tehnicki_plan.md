@@ -161,7 +161,7 @@ drizzle.config.ts          dialect: sqlite, driver: expo
 | Kontrolna točka | Datum | Tehnički rezultat | Verzija |
 | --- | --- | --- | --- |
 | M2 | 11.12.2026. | Expo projekt, CI, lint, Drizzle postavke, shema v1, prototip (baza + jedan graf) | |
-| M3 | 18.12.2026., nije ispunjeno; predloženi novi rok 6.1.2027. (treba potvrditi) | katalog vježbi, aktivni trening s brzim unosom, izračun volumena, povijest | `v0.1.0` |
+| M3 | 18.12.2026. | katalog vježbi, aktivni trening s brzim unosom, izračun volumena, povijest | `v0.1.0` |
 | M4 | 15.1.2027. | grafovi, 1RM, osobni rekordi, Should funkcije; nakon toga nema novih funkcija | `v0.2.0` |
 | M5 | 22.1.2027. | ispravci nakon testiranja s korisnicima | `v0.3.0` |
 | M6 | 29.1.2027. | završna verzija | `v1.0.0` |
