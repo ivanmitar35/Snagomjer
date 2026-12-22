@@ -8,6 +8,13 @@
       "when": 1794925777279,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797976428110,
+      "tag": "0001_workout_exercise_workout_id_idx",
+      "breakpoints": true
     }
   ]
 }

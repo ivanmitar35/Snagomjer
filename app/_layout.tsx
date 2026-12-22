@@ -1,17 +1,15 @@
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { StyleSheet, Text, useColorScheme, View } from 'react-native';
 
-import { db } from '@/db/client';
-import migrations from '../drizzle/migrations';
+import { useDatabaseMigrations } from '@/hooks/use-database-migrations';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-  const { success, error } = useMigrations(db, migrations);
+  const { success, error } = useDatabaseMigrations();
 
   useEffect(() => {
     if (success || error) {
