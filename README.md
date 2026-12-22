@@ -102,4 +102,4 @@ Detaljna struktura je u [tehničkom planu, odj. 7](docs/tehnicki_plan.md#7-struk
 - [docs/tehnicki_plan.md](docs/tehnicki_plan.md): zahtjevi, arhitektura, model podataka, izračuni, ekrani, testiranje
 - [docs/Projektna_dokumentacija_v1.3.docx](docs/Projektna_dokumentacija_v1.3.docx): službena projektna dokumentacija (FER predložak)
 - [docs/zadatak.txt](docs/zadatak.txt): zadatak projekta
-- [AGENTS.md](AGENTS.md): pravila za AI agente (Codex, Cursor, Copilot i drugi). Za Claude Code napravi lokalni `CLAUDE.md` s retkom `@AGENTS.md`; datoteka je u `.gitignore`.
+- [AGENTS.md](AGENTS.md): pravila za AI agente
