@@ -6,9 +6,7 @@ import * as schema from './schema';
 // The change listener lets useLiveQuery re-render screens after writes.
 const sqlite = openDatabaseSync('snagomjer.db', { enableChangeListener: true });
 
-// SQLite leaves foreign keys off by default; cascades and RESTRICT depend on them.
-sqlite.execSync('PRAGMA foreign_keys = ON;');
-
+// Foreign keys are enabled by runMigrations (./migrate.ts), after migrations finish.
 export const db = drizzle(sqlite, { schema });
 
 export type Database = typeof db;

@@ -37,7 +37,10 @@ export const workoutExercise = sqliteTable(
       .references(() => exercise.id, { onDelete: 'restrict' }),
     position: integer('position').notNull(),
   },
-  (t) => [index('workout_exercise_exercise_id_idx').on(t.exerciseId)],
+  (t) => [
+    index('workout_exercise_workout_id_idx').on(t.workoutId),
+    index('workout_exercise_exercise_id_idx').on(t.exerciseId),
+  ],
 );
 
 export const set = sqliteTable(

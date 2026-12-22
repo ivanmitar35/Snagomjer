@@ -36,7 +36,7 @@ Prije završetka zadatka moraju proći lint, tipovi i testovi.
 - Ekrani su u `app/` u korijenu repozitorija (Expo Router; ne u `src/app/` kao u Expo predlošku) i ne sadrže upite ni izračune. Podatke čitaju preko hookova iz `src/hooks/`.
 - Težina se sprema u kg, vrijeme kao Unix ms. Pretvorba u lb samo pri prikazu i unosu (`src/lib/units.ts`).
 - Aktivni trening sprema se odmah: svaka serija upisuje se u bazu čim se potvrdi, ne drži se samo u stanju komponente.
-- Strani ključevi u SQLite-u rade samo uz `PRAGMA foreign_keys = ON`, koji se postavlja u `src/db/client.ts`. Kaskadno brisanje i `RESTRICT` ovise o tome.
+- Strani ključevi u SQLite-u rade samo uz `PRAGMA foreign_keys = ON`, koji `runMigrations` (`src/db/migrate.ts`) postavlja nakon migracija. Kaskadno brisanje i `RESTRICT` ovise o tome. Ne uključuj ih prije migracija i ne zovi Drizzleov `useMigrations` izravno: migracija koja ponovno stvara tablicu tada briše povezane retke.
 - Promjena `src/db/schema.ts` uvijek ide s novom migracijom iz `drizzle-kit generate`. Generirane migracije u `drizzle/` se ne uređuju ručno i commitaju se.
 
 ## Odluke i otvorena pitanja

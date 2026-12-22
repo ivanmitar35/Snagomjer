@@ -1,6 +1,6 @@
 # Snagomjer: tehnički plan
 
-> Radna verzija 0.2 (17.11.2026). Tehnički dio projekta. Organizacija (tim, faze, WBS, gantogram, zapisnici) je u [Projektna_dokumentacija_v1.2.docx](Projektna_dokumentacija_v1.2.docx). Odjeljci označeni s **Prijedlog** treba potvrditi do M2 (11.12.2026).
+> Radna verzija 0.2 (17.11.2026). Tehnički dio projekta. Organizacija (tim, faze, WBS, gantogram, zapisnici) je u [Projektna_dokumentacija_v1.3.docx](Projektna_dokumentacija_v1.3.docx). Odjeljci označeni s **Prijedlog** treba potvrditi do M2 (11.12.2026).
 
 ## 1. Opseg i ograničenja
 
@@ -96,7 +96,7 @@ Komponente (src/components)   Hookovi (src/hooks)
 - Vrijeme se sprema kao Unix vrijeme u milisekundama (`integer`).
 - Težina se uvijek sprema u **kg** (`real`). Pretvorba u lb (1 lb = 0,45359237 kg) radi se samo pri prikazu i unosu.
 - Brisanje treninga kaskadno briše njegove `workout_exercise` i `set` retke. Vježba koja se koristi u povijesti ne smije se obrisati (`ON DELETE RESTRICT`).
-- Indeksi: `workout(started_at)`, `workout_exercise(exercise_id)`, `set(workout_exercise_id)`. Prva dva ubrzavaju povijest i prethodni rezultat vježbe.
+- Indeksi: `workout(started_at)`, `workout_exercise(exercise_id)`, `workout_exercise(workout_id)`, `set(workout_exercise_id)`. Prva dva ubrzavaju povijest i prethodni rezultat vježbe, a druga dva detalje treninga i kaskadno brisanje.
 - Predefinirane vježbe upisuju se jednom, u vlastitoj migraciji (`drizzle-kit generate --custom`). **Prijedlog**
 
 ## 6. Izračuni
@@ -148,6 +148,7 @@ src/
 ├── db/
 │   ├── schema.ts          Drizzle shema
 │   ├── client.ts          otvaranje baze
+│   ├── migrate.ts         migracije i uključivanje stranih ključeva
 │   └── repositories/      upiti po području (vježbe, treninzi, statistika)
 └── lib/
     ├── calculations.ts    izračuni (odj. 6)
@@ -156,13 +157,14 @@ drizzle/                   generirane migracije, u gitu
 drizzle.config.ts          dialect: sqlite, driver: expo
 ```
 
-**Tijek promjene sheme:** izmjena `src/db/schema.ts` → `npx drizzle-kit generate` → commit nove migracije iz `drizzle/`. Pri pokretanju aplikacija migracije primjenjuje hookom `useMigrations` (`drizzle-orm/expo-sqlite/migrator`). Da bi Metro učitao `.sql` datoteke, treba `babel-plugin-inline-import` u `babel.config.js` i ekstenziju `sql` u `metro.config.js`. Baza se otvara s `PRAGMA foreign_keys = ON`, inače SQLite ne provodi kaskadno brisanje ni `RESTRICT`. CI ponovno pokreće `drizzle-kit generate` i javlja grešku ako nastane nova datoteka, jer to znači da migracija nije commitana.
+**Tijek promjene sheme:** izmjena `src/db/schema.ts` → `npx drizzle-kit generate` → commit nove migracije iz `drizzle/`. Pri pokretanju aplikacija migracije primjenjuje hookom `useDatabaseMigrations`, koji poziva `runMigrations` (`src/db/migrate.ts`). Da bi Metro učitao `.sql` datoteke, treba `babel-plugin-inline-import` u `babel.config.js` i ekstenziju `sql` u `metro.config.js`. `runMigrations` uključuje `PRAGMA foreign_keys = ON` tek nakon migracija. Bez toga SQLite ne provodi kaskadno brisanje ni `RESTRICT`, a da su ključevi uključeni tijekom migracija, ponovno stvaranje tablice (`DROP TABLE`) kaskadno bi obrisalo povezane retke. Drizzle migracije izvršava u transakciji, u kojoj SQLite `PRAGMA foreign_keys` ignorira, pa ih sama migracija ne može isključiti. CI ponovno pokreće `drizzle-kit generate` i javlja grešku ako nastane nova datoteka, jer to znači da migracija nije commitana.
 
 ## 9. Testiranje
 
 | Razina | Što | Alat |
 | --- | --- | --- |
 | Unit | izračuni, pretvorba jedinica | Jest |
+| Migracije | podaci iz prve verzije sheme ostaju sačuvani nakon svih migracija | Jest nad `node:sqlite` (ugrađen u Node.js) |
 | Podatkovni sloj | repozitoriji: upis, brisanje, prethodni rezultat, agregacije | Jest nad `better-sqlite3` (samo `devDependency`; expo-sqlite ne radi u Node.js). Repozitoriji primaju `db` kao parametar, pa testovi predaju bazu u memoriji s istom shemom i migracijama. **Prijedlog** |
 | Komponente | unos serije, stepper, popisi | React Native Testing Library |
 | Ručno | N1, N2 i N4 na pravom Android uređaju i u Expo Go na iOS-u | kontrolni popis prije izdanja |
